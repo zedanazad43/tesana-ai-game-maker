@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesana: Make Games With AI and Play Free Games Online</title>
+  <meta name="description" content="Describe a game and Tesana's AI builds it, ready to share in one click. Or play free games made by Tesana creators, right in your browser with no download.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20L16 8m0 0l3-3m-3 3l3 3M18 3l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.3 1 2.5h6c0-1.2.2-1.8 1-2.5A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M8 17c-3-1-4-4-4-7 0-2 1-4 2-5 1.5-.7 3-1 4.5-1l.5 1a12 12 0 0 1 2 0l.5-1c1.5 0 3 .3 4.5 1 1 1 2 3 2 5 0 3-1 6-4 7l-1-2c-1.2.4-2.5.6-4 .6s-2.8-.2-4-.6l-1 2z" fill="currentColor"/><circle cx="9" cy="12" r="1.6" fill="#0b0b0c"/><circle cx="15" cy="12" r="1.6" fill="#0b0b0c"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/" aria-label="Tesana home">TESANA</a>
+  <nav class="pillnav" aria-label="Main">
+    <a href="#/" data-nav="home"><svg><use href="#i-home"/></svg>Home</a>
+    <a href="#/play" data-nav="play" id="navPlay"><svg><use href="#i-play"/></svg>Play</a>
+    <a href="#/create" data-nav="create"><svg><use href="#i-wand"/></svg>Create</a>
+  </nav>
+  <div class="top-actions">
+    <button class="iconbtn" id="searchBtn" aria-label="Search games"><svg><use href="#i-search"/></svg></button>
+    <button class="btn ghost" id="loginBtn">Log in</button>
+    <button class="btn dark" id="signupBtn">Sign up</button>
+  </div>
+  <div class="searchbar" id="searchBar" hidden>
+    <input id="searchInput" type="search" placeholder="Search games, genres or creators..." aria-label="Search">
+    <button class="btn dark" id="searchGo">Search</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="create">
+    <svg class="hero-art" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e6d8"/><stop offset=".45" stop-color="#e9dfc8"/><stop offset="1" stop-color="#f3ead9"/></linearGradient>
+        <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7e2"/><stop offset="1" stop-color="#f2e1bb"/></radialGradient>
+        <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa9a1"/><stop offset="1" stop-color="#5f7d78"/></linearGradient>
+        <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8a82"/><stop offset="1" stop-color="#3f5a55"/></linearGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a083"/><stop offset="1" stop-color="#6e5642"/></linearGradient>
+      </defs>
+      <rect width="1440" height="760" fill="url(#sky)"/>
+      <circle cx="560" cy="210" r="120" fill="url(#moon)" opacity=".9"/>
+      <g opacity=".9">
+        <path d="M0 430 L150 280 L260 360 L420 200 L560 350 L700 250 L860 420 L1000 300 L1140 400 L1290 240 L1440 420 L1440 760 L0 760Z" fill="url(#mtn)"/>
+        <path d="M0 520 L190 390 L340 470 L520 330 L700 500 L890 360 L1080 500 L1260 400 L1440 520 L1440 760 L0 760Z" fill="url(#mtn2)"/>
+        <path d="M0 620 Q360 560 720 600 T1440 600 L1440 760 L0 760Z" fill="url(#ground)"/>
+      </g>
+      <!-- warrior silhouette left -->
+      <g fill="#2c2a28" opacity=".82">
+        <circle cx="160" cy="330" r="28"/>
+        <path d="M112 520 L128 380 L192 368 L220 520 Z"/>
+        <rect x="96" y="360" width="10" height="240" rx="4" transform="rotate(-8 100 360)"/>
+        <path d="M96 340 L70 380 L120 372 Z"/>
+      </g>
+      <!-- warriors right -->
+      <g fill="#2c2a28" opacity=".82">
+        <circle cx="1180" cy="350" r="26"/>
+        <path d="M1134 540 L1150 400 L1210 392 L1234 540 Z"/>
+        <rect x="1290" y="370" width="10" height="230" rx="4" transform="rotate(8 1295 370)"/>
+        <circle cx="1370" cy="330" r="24"/>
+        <path d="M1330 520 L1342 386 L1402 380 L1412 520 Z"/>
+        <rect x="1408" y="300" width="64" height="10" rx="5"/>
+      </g>
+      <!-- small figures on ground -->
+      <g fill="#2c2a28" opacity=".7">
+        <circle cx="760" cy="568" r="13"/><path d="M738 610 L746 582 L774 580 L784 610 Z"/>
+        <circle cx="800" cy="574" r="12"/><path d="M780 614 L787 588 L813 586 L822 614 Z"/>
+        <circle cx="1280" cy="576" r="14"/><path d="M1256 618 L1265 590 L1295 588 L1306 618 Z"/>
+      </g>
+      <g fill="#e9e2d2" opacity=".8">
+        <circle cx="1100" cy="540" r="11"/><path d="M1082 574 L1088 552 L1112 550 L1120 574 Z"/>
+        <circle cx="1140" cy="556" r="10"/><path d="M1124 586 L1129 566 L1151 565 L1158 586 Z"/>
+      </g>
+      <rect width="1440" height="760" fill="url(#sky)" opacity=".18"/>
+      <rect y="620" width="1440" height="140" fill="#f6f1e7" opacity=".55"/>
+    </svg>
+
+    <div class="hero-inner">
+      <span class="eyebrow">AI GAME MAKER</span>
+      <h1>Create your own game<br>by describing it</h1>
+      <p class="hero-sub">Make your own game in plain words. Tell Tesana's AI game maker what you want to play, and it writes the code and makes the art. Start from a prompt, an image or a template. No code needed.</p>
+
+      <div class="prompt-card" id="heroPrompt">
+        <div class="prompt-field">
+          <span class="typed" id="typedPlaceholder" aria-hidden="true"></span>
+          <textarea id="heroInput" rows="3" aria-label="Describe the game you want to make"></textarea>
+        </div>
+        <div class="prompt-foot">
+          <div class="prompt-tools">
+            <button class="roundbtn" id="attachBtn" aria-label="Add an image"><svg><use href="#i-plus"/></svg></button>
+            <div class="modes" id="heroModes" role="group" aria-label="Run mode">
+              <button class="mode" data-mode="Plan">Plan</button>
+              <button class="mode active" data-mode="Build">Build</button>
+            </div>
+          </div>
+          <button class="roundbtn send" id="heroSend" aria-label="Send prompt"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="idea-row">
+        <span>Need an idea?</span>
+        <button class="iconbtn small" id="refreshIdeas" aria-label="Show new ideas"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+      <div class="chips" id="heroChips"></div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="today">
+    <div class="today-inner">
+      <span class="today-label"><i class="dot"></i>BUILT ON TESANA TODAY</span>
+      <div class="today-stats">
+        <div><b>PROMPTS SENT</b><span id="statPrompts">8,612</span></div>
+        <div><b>ITEMS GENERATED</b><span>3,228</span></div>
+        <div><b>ENVIRONMENTS GENERATED</b><span>688</span></div>
+        <div><b>GAMES SHIPPED</b><span>704</span></div>
+        <div><b>ASSETS GENERATED</b><span>8,864</span></div>
+        <div><b>CHARACTERS GENERATED</b><span>2,410</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how" id="how">
+    <div class="wrap">
+      <h2 class="center">How to create your own game with AI</h2>
+      <p class="center sub">You describe the game in your own words, Tesana's AI builds a version you can play, and you keep changing it by chatting until it's ready to publish.</p>
+      <div class="how-grid">
+        <div class="how-card">
+          <h3>What game do you want to make?</h3>
+          <div class="mini-prompt">
+            <textarea id="miniInput" rows="3" placeholder="Ask Tesana to make..." aria-label="Describe a game"></textarea>
+            <div class="prompt-foot">
+              <button class="roundbtn" aria-label="Add an image"><svg><use href="#i-plus"/></svg></button>
+              <button class="roundbtn send" id="miniSend" aria-label="Build this game"><svg><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="mini-chips" id="miniChips">
+            <button>Platformer</button><button>Shooter</button><button>Racing</button><button>RPG</button><button>Puzzle</button><button>Survival</button>
+          </div>
+        </div>
+        <ol class="steps">
+          <li class="on"><b>1. Describe your game</b><p>To make a game with AI on Tesana, type the game you want to play, from the genre to the rules. Images can set the look.</p></li>
+          <li><b>2. Play it and change it by chatting</b><p>Tesana's AI writes real game code and builds a version you can try straight away. Ask for changes in the same chat until it plays the way you pictured.</p></li>
+          <li><b>3. Release your game</b><p>Share your game in one click and get players from all around the world.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR GAMES -->
+  <section class="section popular" id="popular">
+    <div class="wrap">
+      <div class="popular-card">
+        <h2>Popular games built on Tesana</h2>
+        <div class="game-grid" id="gameGrid"></div>
+        <div class="center"><button class="btn outline" id="playMore">Play more free AI games</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENRES -->
+  <section class="section genres" id="genres">
+    <div class="wrap">
+      <h2>Games you can create with AI</h2>
+      <p class="sub left">People create games with AI in every genre in Tesana: platformers, shooters, racing games, RPGs, cozy sims and card battlers, in 2D or 3D. Start from a blank prompt, or press Recreate on a template such as a top-down MMORPG or a pixel art dungeon crawler, then swap in your own art and rules until it's yours.</p>
+      <div class="genre-grid">
+        <div class="genre-preview" id="genrePreview"><span>Platformers</span></div>
+        <ul class="genre-list" id="genreList">
+          <li data-genre="Platformers"><i>01</i><span>Platformers</span><em>↗</em></li>
+          <li data-genre="Shooters"><i>02</i><span>Shooters</span><em>↗</em></li>
+          <li data-genre="Racing games"><i>03</i><span>Racing games</span><em>↗</em></li>
+          <li data-genre="RPGs"><i>04</i><span>RPGs</span><em>↗</em></li>
+          <li data-genre="Cozy sims"><i>05</i><span>Cozy sims</span><em>↗</em></li>
+          <li data-genre="Card battlers"><i>06</i><span>Card battlers</span><em>↗</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features" id="features">
+    <div class="wrap">
+      <h2>Everything your<br>game needs, built in</h2>
+      <div class="feature-grid">
+        <article class="feature big">
+          <div class="feature-art" id="featMulti"></div>
+          <h3>Multiplayer</h3>
+          <p>Online play is part of the build. It runs on Tesana's servers, and players join a room or use an invite code.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-art light"><span class="host-pill"><i class="dot"></i>tesana.com/play/dustline <b>Live</b></span></div>
+          <h3>Hosting</h3>
+          <p>Tesana runs your browser, so you make a game online with nothing to install, and it's hosted on Tesana when you publish it.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-art light pair">
+            <div class="pair-img">sketch.png <small>Your game</small></div>
+            <div class="pair-img alt">rifle.png <small>Your game</small></div>
+          </div>
+          <h3>Your own look</h3>
+          <p>Upload sketches or screenshots and the AI follows your style.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-art light chat">
+            <span class="bubble">Build a multiplayer shooter in a desert town</span>
+            <span class="bubble right">Add a cruise missile strike</span>
+            <div class="fake-input">Ask Tesana to make...</div>
+          </div>
+          <h3>Prompts you can learn from</h3>
+          <p>Every public game shows the prompts and assets it was made with, so you can see how other creators built theirs.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-art light">
+            <div class="os-icons"><span>macOS</span><span>Windows</span><span>Source</span></div>
+            <span class="dl-btn">↓ dustline.zip</span>
+          </div>
+          <h3>Export and source code</h3>
+          <p>On a paid plan, export your game for macOS or Windows and download its source code.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="section community">
+    <div class="wrap">
+      <div class="community-card">
+        <div class="comm-text">
+          <h2>Join a community<br>of AI game builders</h2>
+          <p>Discover new games the day they drop, find people to play with and tell creators what you think of their games.</p>
+          <button class="btn discord" id="discordBtn"><svg><use href="#i-discord"/></svg>Join the Discord ↗</button>
+        </div>
+        <div class="comm-art">
+          <div class="discord-panel">
+            <strong>Tesana - Create AI Games</strong>
+            <small><i class="dot"></i>168 Online · 1,455 Members</small>
+            <div class="tags"><span>AI</span><span>Gaming</span><span>Game dev</span><span>Vibe coding</span><span>No-code</span></div>
+            <div class="chan on"><i>#</i>showcase <em>New games to play</em></div>
+            <div class="chan"><i>#</i>general <em>Talk games with other players</em></div>
+            <div class="chan"><i>#</i>feedback <em>Tell us what to add next</em></div>
+            <div class="chan"><i>#</i>support <em>Get help fast</em></div>
+            <small class="online"><i class="dot"></i>168 people online now</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG STATS -->
+  <section class="section bigstats">
+    <div class="wrap">
+      <h2>Tesana is where the world builds and plays AI games.</h2>
+      <div class="stat-grid">
+        <div><b class="count" data-to="51204" data-suffix="+">0+</b><span>GAMES BUILT</span></div>
+        <div><b class="count" data-to="400000" data-suffix="+">0+</b><span>CREATORS</span></div>
+        <div><b class="count" data-to="24" data-suffix="M+">0+</b><span>MINUTES PLAYED</span></div>
+        <div><b class="count" data-to="190" data-suffix="">0</b><span>COUNTRIES</span></div>
+      </div>
+      <div class="two-col">
+        <p>For players, Tesana is home to thousands of free games you can play instantly in your browser. Team up with friends in multiplayer and find new games every day.</p>
+        <p>For creators, Tesana is the place to make your own game. Describe it and Tesana's AI builds it, then publish it to hundreds of thousands of players and earn from it.</p>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>Platformer</span><span>Shooter</span><span>Racing</span><span>RPG</span><span>Puzzle</span><span>Survival</span><span>Cozy sim</span><span>Card battler</span><span>Tower defense</span><span>Roguelike</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO USES -->
+  <section class="section who">
+    <div class="wrap">
+      <h2>Who uses Tesana's<br>AI game maker</h2>
+      <div class="two-col">
+        <p>Beginners and students use it to make a video game for the first time, without writing code. Creators who want to publish and earn use Tesana as their AI game creator and publisher in one.</p>
+        <p>Studios use it to try a new mechanic before anyone commits weeks to it, and Tesana Enterprise adds the studio controls IT asks for, such as single sign-on and audit logs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq">
+    <div class="wrap faq-grid">
+      <h2>Questions about Tesana's AI game maker</h2>
+      <div class="faq-list" id="faqList">
+        <details><summary>What is an AI game maker?<svg><use href="#i-chev"/></svg></summary><p>An AI game maker turns your description into a playable game: it writes the code and makes the art for you.</p></details>
+        <details><summary>Can I create my own game with AI?<svg><use href="#i-chev"/></svg></summary><p>Yes. Type what you want to play in the prompt box, pick Build, and a playable game opens in seconds.</p></details>
+        <details><summary>How does an AI game maker work?<svg><use href="#i-chev"/></svg></summary><p>An AI agent reads your request, plans the game, writes TypeScript or HTML5 game code, makes assets and checks that it runs.</p></details>
+        <details><summary>Can ChatGPT make a game?<svg><use href="#i-chev"/></svg></summary><p>A chatbot can write code snippets. Tesana is built for games: it writes, runs and tests a complete playable build you can refine by chatting.</p></details>
+        <details><summary>Do I need to know how to code?<svg><use href="#i-chev"/></svg></summary><p>No. You describe the game in plain words. A code editor exists for creators who want to look under the hood.</p></details>
+        <details><summary>Can I make 3D games?<svg><use href="#i-chev"/></svg></summary><p>Yes. Tesana can build 2D and 3D browser games, from pixel art platformers to third-person worlds.</p></details>
+        <details><summary>Can I build multiplayer games?<svg><use href="#i-chev"/></svg></summary><p>Yes. Online play is built in: players join a room or use an invite code.</p></details>
+        <details><summary>Who owns the games I make on Tesana?<svg><use href="#i-chev"/></svg></summary><p>You own the games you make. You can publish, share and sell them.</p></details>
+        <details><summary>Can I sell my games, and does Tesana take a cut?<svg><use href="#i-chev"/></svg></summary><p>On a paid plan you can set a price for your game and sell it on Tesana.</p></details>
+        <details><summary>Can I use my own art and characters?<svg><use href="#i-chev"/></svg></summary><p>Yes. Upload sketches, sprites or screenshots and the AI follows your look.</p></details>
+        <details><summary>How is Tesana different from a traditional game engine?<svg><use href="#i-chev"/></svg></summary><p>You describe instead of coding, but the output is still a real project you can read, edit and export.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-more"><div class="wrap"><a href="#faqList" class="muted-link">View all FAQs →</a></div></section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div><h4>Make a game</h4><a href="#create">AI game maker</a><a href="#create">RPG game maker</a><a href="#create">3D game maker</a><a href="#create">Visual novel maker</a><a href="#create">Card game maker</a><a href="#create">2D game maker</a><a href="#create">Mobile game maker</a><a href="#create">Idle game maker</a></div>
+        <div><h4>Play</h4><a href="#/play">Play free games</a><a href="#/play">Games to play when bored</a><a href="#/play">Chromebook games</a><a href="#/play">Free games with no download</a><a href="#/play">Games without ads</a><a href="#/play">Explore</a></div>
+        <div><h4>Features</h4><a href="#features">All features</a><a href="#features">AI sound effects</a><a href="#features">Game idea generator</a><a href="#features">AI sprites</a><a href="#features">No-code game maker</a></div>
+        <div><h4>Product</h4><a href="#faqList">Pricing</a><a href="#faqList">Enterprise</a><a href="#faqList">Game ads</a><a href="#faqList">Download</a></div>
+        <div><h4>Resources</h4><a href="#faqList">FAQ</a><a href="#faqList">Help center</a><a href="#faqList">Docs</a><a href="#faqList">Getting started</a><a href="#how">How to make a game</a></div>
+        <div><h4>Company</h4><a href="#top">About</a><a href="#top">Blog</a><a href="#top">Case studies</a><a href="#top">Changelog</a></div>
+      </div>
+      <div class="foot-bottom">
+        <div class="foot-links"><a href="#top">Discord</a><a href="#top">X</a><a href="#top">LinkedIn</a><a href="#top">YouTube</a><a href="#top">Terms of Service</a><a href="#top">Privacy Policy</a></div>
+        <span>2026 Dreamsands, Inc.</span>
+        <div class="foot-tools"><span>English ⌄</span></div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- PLAY PAGE (route #/play) -->
+<main id="playPage" class="play-page" hidden>
+  <div class="wrap">
+    <span class="eyebrow">PLAY FREE AI GAMES</span>
+    <h1>Pick a game and play right now</h1>
+    <p class="sub left">Every game here is a small playable demo built for this clone. Open one, play it in the workspace preview, and your best score is saved in this browser.</p>
+    <div class="play-filters" id="playFilters" role="group" aria-label="Filter by genre"></div>
+    <div class="game-grid play-page-grid" id="playPageGrid"></div>
+  </div>
+</main>
+
+<!-- WORKSPACE OVERLAY -->
+<div class="overlay" id="workspace" hidden>
+  <div class="ws">
+    <header class="ws-head">
+      <span class="brand small">TESANA</span>
+      <span class="ws-title" id="wsTitle">Untitled game</span>
+      <div class="ws-modes modes" role="group" aria-label="Run mode">
+        <button class="mode" data-mode="Plan">Plan</button>
+        <button class="mode active" data-mode="Build">Build</button>
+      </div>
+      <button class="btn ghost" id="wsClose">Close ✕</button>
+    </header>
+    <div class="ws-body">
+      <aside class="chat">
+        <div class="chat-log" id="chatLog"></div>
+        <div class="chat-input">
+          <textarea id="chatInput" rows="2" placeholder="Ask for a change, e.g. make it faster or change the color..."></textarea>
+          <button class="roundbtn send" id="chatSend" aria-label="Send"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </aside>
+      <section class="preview">
+        <div class="preview-bar">
+          <span class="live"><i class="dot"></i>Live preview</span>
+          <div class="preview-tools">
+            <span class="best-pill" id="wsBest">Best: 0</span>
+            <button class="btn ghost small" id="wsRestart">Restart</button>
+            <button class="btn ghost small" id="wsFull">Fullscreen</button>
+          </div>
+        </div>
+        <iframe id="gameFrame" title="Game preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
